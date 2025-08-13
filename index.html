@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paulo Carvalho | Serviços de Informática</title>
+  <meta name="description" content="Formatação e manutenção de PCs, consultoria e suporte remoto, instalação de redes e sistemas. Atendimento para empresas, usuários domésticos e gamers." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-wH5h8iZK0XlqKQw4Q5lV0X1Bz7k5q1C6TQwC6z5w9f0l5n9p0xWv7jYd5N2d0G2l6k6W+q6u6KxZkqz0ZKqQqQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root{
+      --bg:#0b1020;         /* Fundo principal (bem escuro) */
+      --bg-soft:#121936;    /* Blocos/cards */
+      --txt:#e5e7eb;        /* Texto primário */
+      --muted:#9aa4b2;      /* Texto secundário */
+      --brand:#22d3ee;      /* Ciano/acento tecnológico */
+      --brand-strong:#06b6d4;
+      --danger:#ef4444;     /* Para avisos/erros */
+      --ok:#22c55e;         /* Sucesso */
+      --ring:0 0 0 4px rgba(34,211,238,.25);
+      --radius:18px;
+      --shadow: 0 10px 30px rgba(2,8,23,.45), 0 2px 6px rgba(2,8,23,.3);
+      --shadow-soft: 0 6px 16px rgba(2,8,23,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;scroll-behavior:smooth}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1120px,92%);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.2rem;border-radius:12px;border:1px solid transparent;background:var(--brand);color:#001118;font-weight:700;box-shadow:var(--shadow-soft);transition:.2s}
+    .btn:hover{transform:translateY(-1px);filter:saturate(115%)}
+    .btn.outline{background:transparent;border-color:rgba(255,255,255,.15);color:var(--txt)}
+    .btn.outline:hover{border-color:var(--brand);box-shadow:0 0 0 2px rgba(34,211,238,.25) inset}
+    .tag{display:inline-block;padding:.3rem .6rem;border-radius:999px;background:rgba(34,211,238,.12);color:var(--brand);font-weight:600;font-size:.85rem}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,rgba(8,13,27,.88),rgba(8,13,27,.55) 60%,rgba(8,13,27,0));backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:.7rem}
+    .brand .mark{width:40px;height:40px;border-radius:12px;background:radial-gradient(60% 60% at 30% 30%, var(--brand), transparent),linear-gradient(135deg,#0ea5e9,transparent),linear-gradient(45deg,transparent,rgba(255,255,255,.06));box-shadow:inset 0 0 0 2px rgba(255,255,255,.08), 0 6px 20px rgba(3,7,18,.6)}
+    .brand h1{font-size:1.05rem;letter-spacing:.4px;margin:0}
+    .menu{display:flex;gap:1rem}
+    .menu a{padding:.6rem .8rem;border-radius:10px;color:var(--muted)}
+    .menu a:hover{color:var(--txt);background:rgba(255,255,255,.04)}
+    .hamb{display:none;background:transparent;border:0;color:var(--txt);font-size:1.4rem}
+
+    /* Hero */
+    .hero{padding:80px 0 40px;background:
+      radial-gradient(1200px 500px at 70% -10%, rgba(34,211,238,.15), transparent 60%),
+      radial-gradient(900px 400px at 10% -20%, rgba(99,102,241,.1), transparent 60%);
+    }
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+    .hero h2{font-size:clamp(1.8rem,4.5vw,3rem);letter-spacing:.2px;margin:.3rem 0 1rem}
+    .hero p{color:var(--muted);font-size:1.05rem;line-height:1.7}
+    .hero .ctas{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .hero .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);padding:18px;border-radius:var(--radius);box-shadow:var(--shadow-soft)}
+
+    /* Sections */
+    section{padding:64px 0}
+    section header h3{margin:0 0 .5rem;font-size:1.6rem}
+    section header p{margin:0;color:var(--muted)}
+
+    /* Services */
+    .grid{display:grid;gap:18px}
+    .services{grid-template-columns:repeat(3,1fr)}
+    .service{background:var(--bg-soft);border:1px solid rgba(255,255,255,.06);padding:22px;border-radius:var(--radius);box-shadow:var(--shadow-soft);transition:.25s}
+    .service:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.35);box-shadow:0 15px 35px rgba(2,8,23,.55)}
+    .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(34,211,238,.12);color:var(--brand);font-size:1.1rem}
+    .service h4{margin:.8rem 0 .4rem}
+    .service p{margin:0;color:var(--muted);line-height:1.65}
+    .pill{display:inline-flex;gap:.4rem;align-items:center;font-size:.85rem;color:var(--muted)}
+
+    /* Portfolio */
+    .portfolio{grid-template-columns:repeat(3,1fr)}
+    .work{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.06);background:#0a1226}
+    .work img{aspect-ratio:16/10;object-fit:cover;filter:saturate(105%)}
+    .work .meta{position:absolute;inset:auto 0 0 0;padding:14px;background:linear-gradient(180deg,rgba(2,6,23,0),rgba(2,6,23,.85));}
+    .work .meta strong{display:block}
+
+    /* Testimonials */
+    .testi{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .quote{background:var(--bg-soft);border:1px solid rgba(255,255,255,.06);padding:18px;border-radius:16px}
+    .quote p{color:var(--muted);margin:.6rem 0 0}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}
+    form{background:var(--bg-soft);padding:22px;border-radius:18px;border:1px solid rgba(255,255,255,.06)}
+    .field{display:grid;gap:6px;margin-bottom:14px}
+    label{font-weight:600;color:#cbd5e1}
+    input,textarea,select{background:#0b1430;color:var(--txt);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;outline:none}
+    input:focus,textarea:focus,select:focus{border-color:var(--brand);box-shadow:var(--ring)}
+    textarea{min-height:120px;resize:vertical}
+    .contact-info{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);padding:22px;border-radius:18px}
+    .contact-info li{margin:10px 0;color:var(--muted)}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.06);padding:26px 0;color:var(--muted)}
+    .social{display:flex;gap:12px}
+    .social a{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--txt)}
+    .social a:hover{background:rgba(34,211,238,.15);color:var(--brand)}
+
+    /* Floating WhatsApp */
+    .zap{position:fixed;right:18px;bottom:18px;z-index:70}
+    .zap a{display:grid;place-items:center;width:60px;height:60px;border-radius:18px;background:#25d366;color:#001118;font-size:1.6rem;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+    .zap a:hover{transform:translateY(-2px)}
+
+    /* Mobile */
+    @media (max-width: 960px){
+      .hero-grid, .contact{grid-template-columns:1fr}
+      .services{grid-template-columns:1fr 1fr}
+      .portfolio{grid-template-columns:1fr 1fr}
+      .testi{grid-template-columns:1fr}
+      .menu{display:none;position:absolute;right:4%;top:60px;background:#0b1430;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px;flex-direction:column;min-width:220px}
+      .menu.show{display:flex}
+      .hamb{display:inline-flex}
+    }
+    @media (max-width: 560px){
+      .services, .portfolio{grid-template-columns:1fr}
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Paulo Carvalho - Serviços de Informática",
+    "image": "",
+    "description": "Formatação e manutenção de PCs, consultoria e suporte remoto, instalação de redes e sistemas.",
+    "url": "",
+    "telephone": "+55 00 00000-0000",
+    "areaServed": "Brasil",
+    "sameAs": ["https://www.instagram.com/", "https://www.facebook.com/"]
+  }
+  </script>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Início">
+        <span class="mark" aria-hidden="true"></span>
+        <h1>Paulo Carvalho <span style="color:var(--brand)">TI</span></h1>
+      </a>
+      <nav>
+        <button class="hamb" aria-label="Abrir menu" id="hamb"><i class="fa-solid fa-bars"></i></button>
+        <div class="menu" id="menu">
+          <a href="#servicos">Serviços</a>
+          <a href="#portfolio">Portfólio</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#contato">Contato</a>
+          <a href="https://wa.me/5599981498648?text=Olá%20Paulo!%20Quero%20um%20orçamento." class="btn" target="_blank" rel="noopener">Orçamento <i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">Suporte para empresas, doméstico e gamers</span>
+        <h2>Tecnologia que resolve.<br> Suporte rápido, confiável e com foco no seu resultado.</h2>
+        <p>Formatação e manutenção de PCs, consultoria e suporte remoto, instalação de redes e sistemas. Atendo com agilidade e transparência para você voltar a produzir sem dor de cabeça.</p>
+        <div class="ctas">
+          <a class="btn" href="https://wa.me/5599981498648?text=Olá%20Paulo!%20Quero%20um%20orçamento." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Falar no WhatsApp</a>
+          <a class="btn outline" href="#servicos"><i class="fa-solid fa-laptop"></i> Ver serviços</a>
+        </div>
+        <div class="card" style="margin-top:18px;display:flex;gap:12px;align-items:center">
+          <span class="icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+          <div>
+            <strong>Atendimento remoto imediato</strong>
+            <div class="pill"><i class="fa-solid fa-shield-halved"></i> Seguro e autorizado</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <img src="https://www.desktop.com.br/blog/wp-content/uploads/2024/11/Escolha-do-processador-no-PC-gamer.jpg" alt="Mesa com computador e ferramentas de manutenção" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos">
+    <div class="container">
+      <header style="margin-bottom:18px">
+        <h3>Serviços</h3>
+        <p>Escolha o que precisa e solicite um orçamento sem compromisso.</p>
+      </header>
+      <div class="grid services">
+        <article class="service">
+          <div class="icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h4>Formatação & Manutenção de PCs</h4>
+          <p>Instalação/atualização do Windows, drivers e programas essenciais. Limpeza interna, troca de pasta térmica, remoção de vírus e otimização de desempenho.</p>
+          <p class="pill"><i class="fa-solid fa-gauge-high"></i> Entrega otimizada</p>
+        </article>
+        <article class="service">
+          <div class="icon"><i class="fa-solid fa-headset"></i></div>
+          <h4>Consultoria & Suporte Remoto</h4>
+          <p>Resolução de problemas de software e configurações sem visita. Acesso remoto seguro, orientação por chamada e relatório do atendimento.</p>
+          <p class="pill"><i class="fa-solid fa-lock"></i> Conexão segura</p>
+        </article>
+        <article class="service">
+          <div class="icon"><i class="fa-solid fa-network-wired"></i></div>
+          <h4>Instalação de Redes & Sistemas</h4>
+          <p>Montagem e configuração de redes Wi‑Fi/cabeadas, roteadores, impressoras e compartilhamentos. Planejamento de cobertura e estabilidade.</p>
+          <p class="pill"><i class="fa-solid fa-wifi"></i> Rede estável</p>
+        </article>
+      </div>
+      <div style="margin-top:18px">
+        <a class="btn" href="https://wa.me/5599981498648?text=Olá%20Paulo!%20Quero%20um%20orçamento%20para%20(Serviço%20X)." target="_blank" rel="noopener">Solicitar orçamento <i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfólio -->
+  <section id="portfolio">
+    <div class="container">
+      <header style="margin-bottom:18px">
+        <h3>Portfólio</h3>
+        <p>Alguns trabalhos e setups que já passaram pela bancada.</p>
+      </header>
+      <div class="grid portfolio">
+        <figure class="work">
+          <img src="https://images.unsplash.com/photo-1517433456452-f9633a875f6f?q=80&w=1200&auto=format&fit=crop" alt="PC gamer com iluminação RGB" />
+          <figcaption class="meta"><strong>Upgrade Gamer</strong><span class="pill"><i class="fa-solid fa-memory"></i> +16GB RAM</span></figcaption>
+        </figure>
+        <figure class="work">
+          <img src="https://www.hardware.com.br/static/wp/2022/08/16/6.webp?fit=scale&fm=pjpg&h=380&ixlib=php-3.3.1&w=768&wpsize=medium_large" alt="Manutenção em placa-mãe" />
+          <figcaption class="meta"><strong>Limpeza & Pasta Térmica</strong><span class="pill"><i class="fa-solid fa-temperature-three-quarters"></i> -12°C</span></figcaption>
+        </figure>
+        <figure class="work">
+          <img src="https://4infrasite.storage.googleapis.com/wp-content/uploads/2022/12/14200409/LM-Blogs-e-Tal-Destaque-de-blog-18-1.png" alt="Roteador e cabos de rede" />
+          <figcaption class="meta"><strong>Rede Escritório</strong><span class="pill"><i class="fa-solid fa-network-wired"></i> Cabeamento</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre">
+    <div class="container">
+      <header style="margin-bottom:18px">
+        <h3>Sobre</h3>
+        <p>Profissional com foco em produtividade, transparência e atendimento humanizado.</p>
+      </header>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:24px">
+        <div class="card" style="background:var(--bg-soft);border:1px solid rgba(255,255,255,.06);padding:24px;border-radius:18px">
+          <p><strong>Paulo Carvalho</strong> — técnico em informática com experiência em ambientes domésticos e corporativos. Ajudo pessoas e empresas a manterem seus equipamentos confiáveis e rápidos.</p>
+          <ul style="margin:12px 0 0 18px;color:var(--muted)">
+            <li>Atendimento local e remoto</li>
+            <li>Relatórios de serviço e garantia</li>
+            <li>Orçamentos claros antes da execução</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--bg-soft);border:1px solid rgba(255,255,255,.06);padding:24px;border-radius:18px">
+          <p><strong>Diferenciais</strong></p>
+          <ul style="margin:12px 0 0 18px;color:var(--muted)">
+            <li>Diagnóstico rápido e honesto</li>
+            <li>Boas práticas de segurança</li>
+            <li>Explico tudo sem "tecniquês"</li>
+          </ul>
+          <div style="margin-top:14px"><a class="btn outline" href="#contato"><i class="fa-regular fa-paper-plane"></i> Fale comigo</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos -->
+  <section>
+    <div class="container">
+      <header style="margin-bottom:18px">
+        <h3>Depoimentos</h3>
+        <p>O que clientes dizem sobre o atendimento.</p>
+      </header>
+      <div class="testi">
+        <div class="quote">
+          <strong>Brenda P.A. (Empresa)</strong>
+          <p>“Configurou nossa rede wifi e impressoras em uma manhã. Tudo estável e rápido até hoje.”</p>
+        </div>
+        <div class="quote">
+          <strong>Rafael G. (Gamer)</strong>
+          <p>“Meu PC voltou a rodar liso. Queda de temperatura e FPS estável nos jogos.”</p>
+        </div>
+        <div class="quote">
+          <strong>Bruna R. (Doméstico)</strong>
+          <p>“Suporte remoto salvou meu dia. Resolveu sem eu precisar sair de casa.”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato">
+    <div class="container">
+      <header style="margin-bottom:18px">
+        <h3>Contato</h3>
+        <p>Respondo rapidamente no horário comercial.</p>
+      </header>
+      <div class="contact">
+        <form action="mailto:seuemail@exemplo.com" method="post" enctype="text/plain" onsubmit="return handleSubmit(event)">
+          <div class="field">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="Nome" placeholder="Seu nome" required>
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="Email" placeholder="voce@exemplo.com" required>
+          </div>
+          <div class="field">
+            <label for="assunto">Assunto</label>
+            <select id="assunto" name="Assunto">
+              <option>Orçamento</option>
+              <option>Suporte Remoto</option>
+              <option>Manutenção de PC</option>
+              <option>Instalação de Rede</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="msg">Mensagem</label>
+            <textarea id="msg" name="Mensagem" placeholder="Descreva o que precisa"></textarea>
+          </div>
+          <button class="btn" type="submit"><i class="fa-regular fa-paper-plane"></i> Enviar</button>
+          <p id="form-status" style="margin-top:10px;color:var(--muted)"></p>
+        </form>
+        <aside class="contact-info">
+          <ul style="list-style:none;padding:0;margin:0">
+            <li><i class="fa-solid fa-location-dot"></i> Atendimento em <strong>Brasil</strong> e remoto para todo o país</li>
+            <li><i class="fa-solid fa-phone"></i> <a href="tel:+5599981498648">+55 (99) 98149-8648</a></li>
+            <li><i class="fa-brands fa-whatsapp"></i> <a target="_blank" rel="noopener" href="https://wa.me/5599981498648?text=Olá%20Paulo!%20Gostaria%20de%20um%20orçamento.">Fale no WhatsApp</a></li>
+            <li><i class="fa-regular fa-envelope"></i> <a href="mailto:paulocarvalho_costa@hotmail.com">paulocarvalho_costa@hotmail.com</a></li>
+            <li><i class="fa-regular fa-clock"></i> Seg–Sex: 09h–18h</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>© <span id="y"></span> Paulo Carvalho — Serviços de Informática</div>
+      <div class="social">
+        <a href="https://www.instagram.com/paulovenicio/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.facebook.com/paulocarvalhocx/" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.linkedin.com/in/paulo-carvalho-05041b242/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Button -->
+  <div class="zap" aria-hidden="false">
+    <a href="https://wa.me/5599981498648?text=Olá%20Paulo!%20Quero%20um%20orçamento." target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
+
+  <script>
+    // Ano automático no rodapé
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Menu mobile
+    const hamb = document.getElementById('hamb');
+    const menu = document.getElementById('menu');
+    hamb.addEventListener('click', ()=> menu.classList.toggle('show'));
+
+    // Envio do formulário: cria link para WhatsApp com resumo
+    function handleSubmit(e){
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const assunto = document.getElementById('assunto').value;
+      const msg = document.getElementById('msg').value.trim();
+      const resumo = `Olá Paulo!%0A%0A*Nome:* ${encodeURIComponent(nome)}%0A*Email:* ${encodeURIComponent(email)}%0A*Assunto:* ${encodeURIComponent(assunto)}%0A*Mensagem:* ${encodeURIComponent(msg)}`;
+      const link = `https://wa.me/5599981498648?text=${resumo}`;
+      document.getElementById('form-status').textContent = 'Abrindo WhatsApp com sua mensagem…';
+      window.open(link,'_blank');
+      return false;
+    }
+  </script>
+</body>
+</html>
